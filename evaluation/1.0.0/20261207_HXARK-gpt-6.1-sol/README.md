@@ -54,8 +54,13 @@ These are reported for transparency. No grade was changed.
 ## Files
 
 - `results/eval_<task>-image.json`: the original evaluator output for each graded task (167 files).
-- `trajectories/traj_<task>-image.json.gz`: the agent trajectory for each graded task (167 files), with every model step, file job and browser event recorded by the agent.
-- No `screenshots/` folder: the agent's browser views were not captured as images in this campaign.
+- `trajectories/traj_<task>-image.json.gz`: the step record that the frozen agent kept for each graded task (167 files). Each file holds:
+  - `model_steps`: every model call of the attempt, in order (6,081 in all), with the action the model chose (for example `browser.click`, `project.run` or `finish`), its outcome and its charged cost. 271 of these steps also carry token counts and timings.
+  - `browser_events`: each browser action the agent carried out (4,542 in all), with the page URL, the upstream service URL, any error, the documents the page loaded, and each downloaded file by name and SHA-256.
+  - `project_events` or `project_jobs`, in 16 tasks: each shell command with its exit code and output (61 commands). Other project actions are recorded by the SHA-256 of their input.
+  - `final_answer` and `final_state`: the agent's closing message, when it wrote one, and how the attempt ended.
+- **Not recorded.** The frozen revision did not store the model's raw responses. That leaves out the arguments of browser actions (for example the text typed or the element clicked), any other text the model produced, and the page content returned to the model. These were not kept at run time. Exporting them would require running the agent again, which the first-attempt protocol rules out.
+- **Screenshots.** Some attempts kept browser screenshots in the independent archive. They are not included in this folder.
 
 ## Results per task
 
