@@ -59,8 +59,8 @@ These are reported for transparency. No grade was changed.
   - `browser_events`: each browser action the agent carried out (4,542 in all), with the page URL, the upstream service URL, any error, the documents the page loaded, and each downloaded file by name and SHA-256.
   - `project_events` or `project_jobs`, in 16 tasks: each shell command with its exit code and output (61 commands). Other project actions are recorded by the SHA-256 of their input.
   - `final_answer` and `final_state`: the agent's closing message, when it wrote one, and how the attempt ended.
-- **Not recorded.** The frozen revision did not store the model's raw responses. That leaves out the arguments of browser actions (for example the text typed or the element clicked), any other text the model produced, and the page content returned to the model. These were not kept at run time. Exporting them would require running the agent again, which the first-attempt protocol rules out.
-- **Screenshots.** Some attempts kept browser screenshots in the independent archive. They are not included in this folder.
+- `screenshots/<task>-image/<step>.png`: the browser views the agent was shown, for 102 tasks (472 images). Each image is the one returned to the model by a `browser.view` or `browser.zoom` step, and its file name is that step's `seq` in the trajectory. Every image was checked against the digest that the actor recorded when it was shown, and the grade's binding to that actor archive was checked as well. The other 65 graded tasks have no screenshots here: either the attempt kept none, or its images could not be tied to a single model step and to the grade.
+- **Not recorded.** The frozen revision did not store the model's raw responses. That leaves out the arguments of browser actions (for example the text typed or the element clicked), any other text the model produced, and the page content returned to the model apart from the screenshots. These were not kept at run time. Exporting them would require running the agent again, which the first-attempt protocol rules out.
 
 ## Results per task
 
